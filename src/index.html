@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pull the cord: unofficial Whispering Homes concept by Lakshay Jain (not affiliated)</title>
+<meta name="description" content="Unofficial concept by Lakshay Jain, not affiliated with Whispering Homes. Light a dining room, hang a pendant at the right height, see its real size and open its product page.">
+<meta name="theme-color" content="#0a1c1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23123a31'/%3E%3Cpath d='M15 0h2v9h-2zM5 21a11 12 0 0 1 22 0z' fill='%23f0b21c'/%3E%3Ccircle cx='16' cy='22.500' r='3.500' fill='%23fff1c9'/%3E%3C/svg%3E">
+<link rel="preload" href="./fonts/kalnia.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script>/* 3D needs a graphics card and a visitor who likes motion; everyone else gets the plain version. ?3d forces it */
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]still/.test(location.search)){var g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]3d/.test(location.search)});if(g){document.documentElement.classList.add('live');(g=g.getExtension('WEBGL_lose_context'))&&g.loseContext()}}}catch(e){}</script>
+</head>
+<body>
+<p class="banner">Unofficial concept by Lakshay Jain. Not affiliated with Whispering Homes.</p>
+<main>
+<section class="room">
+  <canvas id="gl" aria-hidden="true"></canvas><img id="pic" alt="" width="900" height="900" hidden>
+  <svg id="dims" aria-hidden="true"><path id="ln"/><path id="zone"/></svg>
+  <span class="mm" id="mw"></span><span class="mm" id="mh"></span><span class="mm" id="mg"></span>
+  <div class="wall"><h1 id="name" aria-live="polite">Pull the cord</h1><dl id="facts"></dl></div>
+  <div id="lamp" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Lamp height above the table"></div>
+  <button id="cord" type="button" aria-pressed="false" aria-label="Pull cord, light"><span>Pull</span></button>
+  <button id="snd" type="button" aria-pressed="true">Sound on</button>
+  <div class="plate">
+    <div id="shape" role="group" aria-label="Shape"></div>
+    <div id="made" role="group" aria-label="Made of"></div>
+    <div id="table" role="group" aria-label="Table"></div>
+    <a id="shop" target="_blank" rel="noopener"></a>
+  </div>
+</section>
+<section class="all"><h2>The twelve lights</h2><ul id="all"></ul></section>
+</main>
+<footer>
+  <p>Unofficial concept by Lakshay Jain, not affiliated with or endorsed by Whispering Homes. Nothing is sold here and nothing you do is recorded. Names, sizes, materials, bulb and wire details are as listed on whisperinghomes.com on 27 December 2026. The lamps are my own simple drawings at the listed width and height, not the products’ designs: see the real ones on their pages. The room has a 2.75 m ceiling and a 75 cm high table. The 75 to 90 cm guide is from the <a id="guide">Color Pop Dome page</a>. The real shop is <a href="https://www.whisperinghomes.com/">whisperinghomes.com</a>.</p>
+  <p><a href="https://lakshay-jain.vercel.app">lakshay-jain.vercel.app</a></p>
+</footer>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
