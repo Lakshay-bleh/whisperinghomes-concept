@@ -26,12 +26,14 @@ with sync_playwright() as p:
     g.goto(url+'?dev&3d');g.wait_for_function('!!window.__n',timeout=45000);print(J('__n.live.info.gpu'))
     print('opening ends',until('!__n.live.info.opening',20),'s');say('starts dark',not J('__n.on'))
     say('controls in view',J(seen+"('.plate button,#cord,#shop,#snd')"))
-    drag('#cord',4,45);say('dragging the cord lights it',until('__n.on',3));g.wait_for_timeout(500);tap('#cord');say('a tap turns it off',until('!__n.on',3));g.wait_for_timeout(300);t=time.time();J("document.querySelector('#cord').click()");say('a click turns it on',until('__n.on',3));print('first lamp named after',round(time.time()-t,2),'s')
+    drag('#cord',4,45);say('dragging the cord lights it',until('__n.on',3));g.wait_for_timeout(500);drag('#cord',0,0,1);say('a tap turns it off',until('!__n.on',3));g.wait_for_timeout(300);t=time.time();J("document.querySelector('#cord').click()");say('a click turns it on',until('__n.on',3));print('first lamp named after',round(time.time()-t,2),'s')
+    say('using the cord does not scroll the page',J('scrollY')==0)
     for l in D:
         tap(f'#shape [data-i="{l["shape"]}"]');tap(f'#made [data-i="{l["made"]}"]');say(l['id'],J('__n.id')==l['id'] and g.locator('#shop').get_attribute('href')=='https://www.whisperinghomes.com/products/'+l['id'] and g.locator('#name').inner_text()==l['name'] and f"{l['w']} × {l['w']} × {l['h']} cm" in J("document.querySelector('#facts').textContent"));say('link in view',J(seen+"('#shop')"))
     for t in(1,2,0):
         tap(f'#table [data-i="{t}"]');g.wait_for_timeout(900);say(f'labels inside the page, table {t}',J("[...document.querySelectorAll('.mm')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"))
-    g.wait_for_timeout(600);a=J('__n.gap');drag('#lamp',0,-60);g.wait_for_timeout(500);b1=J('__n.gap');say(f'dragging up raises it {a}>{b1}',b1>a+8);drag('#lamp',30,300);g.wait_for_timeout(700);say('stops at the listed 1 m wire',J('__n.live.wireTo')==1 and J('__n.gap')==200-100-D[-1]['h'])
+    say('using the controls does not scroll the page',J('scrollY')==0)
+    g.wait_for_timeout(600);a=J('__n.gap');drag('#lamp',0,-60);g.wait_for_timeout(500);b1=J('__n.gap');say(f'dragging up raises it {a}>{b1}',b1>a+8);drag('#lamp',30,h*.42);g.wait_for_timeout(700);say('stops at the listed 1 m wire',J('__n.live.wireTo')==1 and J('__n.gap')==200-100-D[-1]['h'])
     g.locator('#lamp').focus();g.keyboard.press('ArrowUp');say('arrow keys move it',J('__n.gap')==65);say('height is read out',g.locator('#lamp').get_attribute('aria-valuetext')=='65 cm above the table')
     g.locator('#cord').focus();g.keyboard.press('Enter');say('enter pulls the cord',until('!__n.on',3));g.locator('#shape [data-i="0"]').focus();g.keyboard.press('Space');say('a choice also lights the room',until('__n.on',3))
     for _ in range(12):
